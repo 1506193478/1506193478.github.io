@@ -1,0 +1,52 @@
+name: lu-edge-refresh
+
+on:
+  schedule:
+    - cron: "0 */2 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lu-edge-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Xray-core
+        run: |
+          set -e
+          curl -sSL --retry 3 -o /tmp/xray.zip https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-64.zip
+          mkdir -p xray
+          unzip -o -q /tmp/xray.zip -d xray
+          chmod +x xray/xray
+          ./xray/xray version | head -n 2
+
+      - name: Run refresh
+        env:
+          LU_UUID: ${{ secrets.LU_UUID }}
+          LU_ROOT: ${{ github.workspace }}
+          LU_XRAY: ${{ github.workspace }}/xray/xray
+        run: node lu_gh_refresh.mjs
+
+      - name: Commit if changed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "lu-edge-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "auto: refresh node pool $(date -u +%FT%TZ)"
+            git push
+          else
+            echo "no changes"
+          fi
