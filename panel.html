@@ -95,7 +95,7 @@ function render(d){
       if(box.classList.contains('open')){ box.classList.remove('open'); return; }
       box.innerHTML='<div class="m">正在刷新实测数据…</div>';
       box.classList.add('open');
-      fetch('panel_data.json?t='+Date.now()).then(r=>r.json()).then(nd=>{
+      fetch('https://1506193478.github.io/panel_data.json?t='+Date.now()).then(r=>r.json()).then(nd=>{
         const m=nd.nodes.find(x=>x.ip===n.ip&&x.port===n.port)||n;
         const pu=m.purityPct, puCls=pu>=96?"g":pu>=85?"y":"r";
         box.innerHTML='<div class="kv">'
@@ -117,8 +117,8 @@ function render(d){
 }
 $("#head").addEventListener('click',()=>{ $("#card").classList.toggle('open'); const on=$("#card").classList.contains('open'); $("#subs").style.display=on?"flex":"none"; });
 $("#copyBtn").addEventListener('click',e=>{ e.stopPropagation(); navigator.clipboard.writeText(DATA.deploy.sub).then(()=>{ e.target.textContent="已复制"; setTimeout(()=>e.target.textContent="复制订阅链接",1200); }); });
-$("#reloadBtn").addEventListener('click',e=>{ e.stopPropagation(); fetch('panel_data.json?t='+Date.now()).then(r=>r.json()).then(render).catch(()=>alert("拉取失败")); });
-fetch('panel_data.json?t='+Date.now()).then(r=>r.json()).then(render).catch(()=>{ $("#meta").textContent="数据加载失败，请确认 panel_data.json 可访问"; });
+$("#reloadBtn").addEventListener('click',e=>{ e.stopPropagation(); fetch('https://1506193478.github.io/panel_data.json?t='+Date.now()).then(r=>r.json()).then(render).catch(()=>alert("拉取失败")); });
+fetch('https://1506193478.github.io/panel_data.json?t='+Date.now()).then(r=>r.json()).then(render).catch(()=>{ $("#meta").textContent="数据加载失败，请确认 panel_data.json 可访问"; });
 </script>
 </body>
 </html>
