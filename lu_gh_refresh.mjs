@@ -1,5 +1,6 @@
-// GitHub Actions 巡检：每 2 小时检查节点存活；有阵亡则扫描新 CF IP、实测 >=5Mbps 补位，
-// 并更新仓库根目录的 sub（edgetunnel 兼容优选源，占位 UUID，不含真实凭证）。
+// GitHub Actions 巡检 v2：稳健筛选 + 5 节点轮换
+// 每 2 小时：逐个存活测试 -> 死则随机扫 140 个 CF IP 用 100MB 文件持续实测(>=15Mbps)补位
+// -> 按速度排序后以 5 个为一组、每 2 小时轮换前置顺序（避免单一 IP 被限速拖累整条线路）-> 重写 sub 与 csv
 import fs from "node:fs";
 import path from "node:path";
 import net from "node:net";
@@ -9,20 +10,19 @@ const ROOT = process.env.LU_ROOT || process.cwd();
 const XRAY = process.env.LU_XRAY || path.join(ROOT, "xray", "xray");
 const CURL = "curl";
 const POOL_FILE = path.join(ROOT, "lu_final_pool.csv");
-const COLO_ZH = { HKG: "香港", LAX: "洛杉矶", SEA: "西雅图", SJC: "圣何塞", SFO: "旧金山", NRT: "东京", SIN: "新加坡", TPE: "台北" };
+const COLO_ZH = { HKG: "香港", LAX: "洛杉矶", SEA: "西雅图" };
 const PH = "00000000-0000-4000-8000-000000000000";
-const MIN_NEW_SPEED = 5;
+const MIN_NEW_SPEED = 15;
 const MAX_REPLACE = 5;
+const ROTATE_BLOCK = 5;
 
 const log = (m) => console.log(`[${new Date().toISOString()}] ${m}`);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function curl(args, timeoutMs = 20000) {
-  try {
-    return execFileSync(CURL, args, { timeout: timeoutMs, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
-  } catch { return ""; }
+  try { return execFileSync(CURL, args, { timeout: timeoutMs, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }); }
+  catch { return ""; }
 }
-
 function loadPool() {
   const txt = fs.readFileSync(POOL_FILE, "utf8").replace(/^\uFEFF/, "");
   const out = [];
@@ -32,17 +32,13 @@ function loadPool() {
   }
   return out;
 }
-
-function nameOf(n, rank) {
-  const city = COLO_ZH[n.colo] || n.colo;
-  return `${String(rank).padStart(2, "0")}-${n.speed.toFixed(1)}M-${city}-${n.ip}${n.port !== 443 ? "-" + n.port : ""}`;
-}
+const nameOf = (n, rank) => `${String(rank).padStart(2, "0")}-${n.speed.toFixed(1)}M-${COLO_ZH[n.colo] || n.colo}-${n.ip}${n.port !== 443 ? "-" + n.port : ""}`;
 
 function writeXrayConfig(nodes, portBase, file) {
-  const inbounds = [], outbounds = [], rules = [];
   const HOST = "lu-edge-pages.pages.dev";
   const UUID = process.env.LU_UUID || "";
   if (!UUID) throw new Error("LU_UUID secret not set");
+  const inbounds = [], outbounds = [], rules = [];
   nodes.forEach((n, i) => {
     const tag = "n" + i;
     inbounds.push({ tag: "in_" + tag, listen: "127.0.0.1", port: portBase + i, protocol: "socks", settings: { auth: "noauth", udp: false } });
@@ -72,7 +68,7 @@ function latency(socks) {
 }
 
 function speedTest(socks) {
-  const out = curl(["-sS", "-x", `socks5h://127.0.0.1:${socks}`, "-o", "/dev/null", "-w", "%{speed_download}|%{time_total}|%{size_download}", "--max-time", "12", "https://proof.ovh.net/files/10Mb.dat"], 20000);
+  const out = curl(["-sS", "-x", `socks5h://127.0.0.1:${socks}`, "-o", "/dev/null", "-w", "%{speed_download}|%{time_total}|%{size_download}", "--max-time", "10", "https://proof.ovh.net/files/100Mb.dat"], 14000);
   const p = out.trim().split("|");
   if (p.length < 3) return 0;
   const mbps = parseFloat(p[0]) * 8 / 1e6;
@@ -115,13 +111,12 @@ async function findReplacements(count, pool) {
   const results = [];
   for (let i = 0; i < cands.length; i += 70) {
     const chunk = cands.slice(i, i + 70);
-    const r = await Promise.all(chunk.map(async (ip) => ({ ip, ms: await tcpLatency(ip) })));
-    results.push(...r);
+    results.push(...(await Promise.all(chunk.map(async (ip) => ({ ip, ms: await tcpLatency(ip) })))));
   }
   const fast = results.filter((x) => x.ms !== null && x.ms <= 600).sort((a, b) => a.ms - b.ms).slice(0, Math.max(10, count * 3));
   log(`TCP 可达 ${results.filter((x) => x.ms !== null).length}/${cands.length}，进入实测 ${fast.length}`);
   const picked = [];
-  const nodes = fast.map((f, i) => ({ ip: f.ip, port: 443, idx: i }));
+  const nodes = fast.map((f) => ({ ip: f.ip, port: 443 }));
   await withXray(nodes, 11101, async () => {
     for (let i = 0; i < nodes.length && picked.length < count; i++) {
       const sp = speedTest(11101 + i);
@@ -133,15 +128,19 @@ async function findReplacements(count, pool) {
 }
 
 function rebuild(pool) {
-  // 保持既有顺序（国内实测排序），新补位节点只追加在末尾，避免美国 runner 测速重排覆盖国内体感
+  pool.sort((a, b) => b.speed - a.speed);
+  const n = pool.length;
+  const off = (Math.floor(Date.now() / 7200000) * ROTATE_BLOCK) % n;
+  const rot = pool.slice(off).concat(pool.slice(0, off));
+
   const csv = ["rank,name,ip,port,colo,city,avg_mbps"];
-  pool.forEach((n, i) => csv.push(`${String(i + 1).padStart(2, "0")},"${nameOf(n, i + 1)}",${n.ip},${n.port},${n.colo},${COLO_ZH[n.colo] || ""},${n.speed}`));
+  rot.forEach((x, i) => csv.push(`${String(i + 1).padStart(2, "0")},"${nameOf(x, i + 1)}",${x.ip},${x.port},${x.colo},${COLO_ZH[x.colo] || ""},${x.speed}`));
   fs.writeFileSync(POOL_FILE, csv.join("\n") + "\n");
 
-  const names = pool.map((n, i) => nameOf(n, i + 1));
-  const src = pool.map((n, i) => `vless://${PH}@${n.ip}:${n.port}?encryption=none&security=tls&type=ws&host=example.com&path=%2F#${encodeURIComponent(names[i])}`);
+  const names = rot.map((x, i) => nameOf(x, i + 1));
+  const src = rot.map((x, i) => `vless://${PH}@${x.ip}:${x.port}?encryption=none&security=tls&type=ws&host=example.com&path=%2F#${encodeURIComponent(names[i])}`);
   fs.writeFileSync(path.join(ROOT, "sub"), Buffer.from(src.join("\n") + "\n", "utf8").toString("base64"));
-  log(`已重写 lu_final_pool.csv 与 sub（${pool.length} 节点）`);
+  log(`已重写 sub（${rot.length} 节点，本轮轮换偏移 ${off}，前置组: ${names.slice(0, ROTATE_BLOCK).join(" | ")}）`);
 }
 
 (async () => {
@@ -157,13 +156,14 @@ function rebuild(pool) {
     }
   });
   log(`存活 ${alive.length}/${pool.length}${dead.length ? "；阵亡: " + dead.map((d) => d.ip).join(",") : ""}`);
-  if (!dead.length) { log("全部存活，无需改动"); return; }
-  const need = Math.min(dead.length, MAX_REPLACE);
-  const fresh = await findReplacements(need, pool);
-  if (!fresh.length) { log("未找到达标替补，仅移除阵亡节点"); rebuild(alive.length ? alive : pool); return; }
-  const stillDead = dead.slice(fresh.length);
-  const next = [...alive, ...fresh, ...stillDead];
-  for (const f of fresh) log(`补入 ${f.ip}:${f.port} ${f.speed}Mbps colo=${f.colo}`);
-  rebuild(next);
+  if (dead.length) {
+    const need = Math.min(dead.length, MAX_REPLACE);
+    const fresh = await findReplacements(need, pool);
+    const next = [...alive, ...fresh, ...dead.slice(fresh.length)];
+    for (const f of fresh) log(`补入 ${f.ip}:${f.port} ${f.speed}Mbps colo=${f.colo}`);
+    rebuild(next);
+  } else {
+    rebuild(pool); // 全活也按当前时间片轮换前置 5 节点
+  }
   log("=== 巡检完成 ===");
 })().catch((e) => { log("FATAL " + (e && e.stack || e)); process.exitCode = 1; });
