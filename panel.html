@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>lu-edge 节点面板</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--line:#262b36;--txt:#e6e9ef;--sub:#8b93a1;--ok:#3ddc97;--warn:#f5b942;--bad:#ff5d5d;--acc:#4da3ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:22px 16px 60px}
+h1{font-size:19px;margin:0 0 4px}.meta{color:var(--sub);font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-top:14px;overflow:hidden}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;cursor:pointer;user-select:none}
+.head:hover{background:#1c2029}.head .t{font-weight:600}.head .s{color:var(--sub);font-size:12px;margin-top:2px}
+.chev{color:var(--sub);transition:transform .15s}.open .chev{transform:rotate(90deg)}
+.subs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:0 16px 10px;border-top:1px solid var(--line);background:#14171d;font-size:12px;color:var(--sub)}
+.subs code{color:#9fd1ff;word-break:break-all}.btn{cursor:pointer;background:#222836;border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:6px 10px;font-size:12px}
+.btn:hover{background:#2a3242}
+.list{display:none;padding:4px 8px 8px}.open .list{display:block}
+.row{display:grid;grid-template-columns:26px minmax(190px,1.5fr) 62px 78px 62px 60px 58px 58px 72px;gap:8px;align-items:center;padding:9px 8px;border-bottom:1px solid var(--line);cursor:pointer;font-size:12.5px}
+.row:hover{background:#1b1f27}.row.hd{color:var(--sub);font-size:11.5px;cursor:default;border-bottom:1px solid var(--line)}
+.row.hd:hover{background:none}
+.ipname{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ipname small{display:block;color:var(--sub);font-weight:400;font-family:Consolas,monospace}
+.pill{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;border:1px solid var(--line)}
+.g{color:var(--ok);border-color:#1d6b4d;background:#12251d}.y{color:var(--warn);border-color:#6b531d;background:#251f12}.r{color:var(--bad);border-color:#6b2424;background:#251212}.m{color:var(--sub)}
+.detail{display:none;margin:2px 8px 10px 34px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#141821}
+.detail.open{display:block}
+.kv{display:grid;grid-template-columns:120px 1fr 120px 1fr;gap:6px 12px;font-size:12.5px}
+.kv .k{color:var(--sub)}.car3{margin-top:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cbox{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#12151c}
+.cbox b{font-size:12px}.cbox div{font-size:12px;color:var(--sub);margin-top:2px}
+.cbox.act div{color:var(--ok)}
+.foot{color:var(--sub);font-size:11.5px;margin-top:14px;line-height:1.7}
+@media(max-width:860px){.row{grid-template-columns:22px minmax(150px,1.4fr) 56px 70px 54px 54px 44px 50px}.row .hide-s{display:none}.kv{grid-template-columns:96px 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>lu-edge 节点面板</h1>
+  <div class="meta" id="meta">加载中…</div>
+
+  <div class="card" id="card">
+    <div class="head" id="head">
+      <div>
+        <div class="t" id="deployTitle">lu-edge-pages 部署</div>
+        <div class="s" id="deploySub"></div>
+      </div>
+      <div class="chev">▶</div>
+    </div>
+    <div class="subs" id="subs" style="display:none">
+      <span>订阅：</span><code id="subLink"></code>
+      <button class="btn" id="copyBtn">复制订阅链接</button>
+      <button class="btn" id="reloadBtn">重新拉取数据</button>
+      <span id="carrierNote"></span>
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+
+  <div class="foot" id="foot"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+let DATA=null;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function cls(v,good,bad){ if(v==null) return "m"; return v>=good?"g":v>=bad?"y":"r" }
+function render(d){
+  DATA=d;
+  const t=new Date(d.updatedAt); $("#meta").textContent="数据更新时间：" + t.toLocaleString("zh-CN",{hour12:false}) + " ｜ 节点 " + d.nodes.length + " 个";
+  $("#deployTitle").textContent="▲ lu-edge-pages 部署（" + d.nodes.length + " 个优选 IP）";
+  $("#deploySub").textContent=d.deploy.worker+" ｜ 点击展开节点列表，再点任一 IP 看实测明细";
+  $("#subLink").textContent=d.deploy.sub;
+  $("#carrierNote").textContent=d.vantage.carrierNote;
+  $("#foot").innerHTML="测速口径：" + esc(d.vantage.speedTest) + "<br>稳定性口径：" + esc(d.vantage.stability) + "<br>纯净度口径：" + esc(d.vantage.purity) + "<br>后台地址：" + esc(d.deploy.admin) + " ｜ 订阅短链已内置 31→19 个轮换 IP，客户端点“更新订阅”即可生效";
+  const L=$("#list"); let h='<div class="row hd"><div></div><div>节点 / IP 地址（点击展开）</div><div>出口地</div><div>实测速度</div><div>延迟</div><div>丢包</div><div class="hide-s">抖动</div><div>纯净度</div><div class="hide-s">三网</div></div>';
+  d.nodes.forEach((n,i)=>{
+    const sp=n.speedMbps, lat=n.avgMs??n.latMs, loss=n.lossPct, jit=n.jitterMs, pu=n.purityPct;
+    const puCls=pu>=96?"g":pu>=85?"y":"r";
+    h+='<div class="row" data-i="'+i+'">'
+      +'<div class="m">'+(i+1)+'</div>'
+      +'<div class="ipname">'+esc(n.name.split('-').slice(2).join('-'))+'<small>'+esc(n.ip)+':'+n.port+'</small></div>'
+      +'<div>'+esc(n.city||n.colo)+'</div>'
+      +'<div><span class="pill g">'+sp.toFixed(1)+' M</span></div>'
+      +'<div>'+(lat!=null?lat+' ms':'—')+'</div>'
+      +'<div><span class="pill '+(loss==null?'m':loss===0?'g':loss<5?'y':'r')+'">'+(loss==null?'—':loss+'%')+'</span></div>'
+      +'<div class="hide-s">'+(jit!=null?'±'+jit+' ms':'—')+'</div>'
+      +'<div><span class="pill '+puCls+'">'+pu+'%</span></div>'
+      +'<div class="hide-s m">移动'+(n.carrier.mobile?' ✓':' —')+'</div>'
+      +'</div>'
+      +'<div class="detail" id="d'+i+'"></div>';
+  });
+  L.innerHTML=h;
+  L.querySelectorAll('.row[data-i]').forEach(el=>{
+    el.addEventListener('click',()=>{
+      const i=el.dataset.i, n=d.nodes[i], box=$("#d"+i);
+      if(box.classList.contains('open')){ box.classList.remove('open'); return; }
+      box.innerHTML='<div class="m">正在刷新实测数据…</div>';
+      box.classList.add('open');
+      fetch('panel_data.json?t='+Date.now()).then(r=>r.json()).then(nd=>{
+        const m=nd.nodes.find(x=>x.ip===n.ip&&x.port===n.port)||n;
+        const pu=m.purityPct, puCls=pu>=96?"g":pu>=85?"y":"r";
+        box.innerHTML='<div class="kv">'
+          +'<div class="k">IP 地址</div><div><b>'+esc(m.ip)+'</b> : '+m.port+'</div><div class="k">出口地</div><div>'+esc(m.city)+'（colo '+esc(m.colo)+'）</div>'
+          +'<div class="k">实测速度</div><div>'+m.speedMbps.toFixed(1)+' Mbps</div><div class="k">延迟</div><div>'+(m.avgMs??m.latMs??"—")+' ms（P95 '+(m.p95Ms??"—")+' ms）</div>'
+          +'<div class="k">丢包率</div><div>'+(m.lossPct??"—")+'% （采样 '+(m.samples??"—")+'）</div><div class="k">抖动</div><div>±'+(m.jitterMs??"—")+' ms（区间 '+(m.minMs??"—")+'-'+(m.maxMs??"—")+' ms）</div>'
+          +'<div class="k">纯净度</div><div><span class="pill '+puCls+'">'+m.purityPct+'%</span> '+(m.listed?('命中：'+esc(m.listed)):'DNSBL 8 区全清白')+'</div>'
+          +'<div class="k">原始名称</div><div>'+esc(m.name)+'</div>'
+          +'</div>'
+          +'<div class="car3">'
+          +'<div class="cbox act"><b>中国移动</b><div>'+(m.carrier.mobile||"未测")+'</div></div>'
+          +'<div class="cbox"><b>中国联通</b><div>'+(m.carrier.unicom||"未测（需在联通网络运行 lu_stability.mjs）")+'</div></div>'
+          +'<div class="cbox"><b>中国电信</b><div>'+(m.carrier.telecom||"未测（需在电信网络运行 lu_stability.mjs）")+'</div></div>'
+          +'</div>'
+          +'<div class="m" style="margin-top:8px;font-size:11.5px">数据时间：'+new Date(nd.updatedAt).toLocaleString("zh-CN",{hour12:23})+' ｜ 机器侧无法从浏览器直连任意 IP 做 ICMP，数值由本机巡检脚本实测后写入</div>';
+      }).catch(()=>{ box.innerHTML='<div class="r">拉取失败，显示缓存值</div>'; });
+    });
+  });
+}
+$("#head").addEventListener('click',()=>{ $("#card").classList.toggle('open'); const on=$("#card").classList.contains('open'); $("#subs").style.display=on?"flex":"none"; });
+$("#copyBtn").addEventListener('click',e=>{ e.stopPropagation(); navigator.clipboard.writeText(DATA.deploy.sub).then(()=>{ e.target.textContent="已复制"; setTimeout(()=>e.target.textContent="复制订阅链接",1200); }); });
+$("#reloadBtn").addEventListener('click',e=>{ e.stopPropagation(); fetch('panel_data.json?t='+Date.now()).then(r=>r.json()).then(render).catch(()=>alert("拉取失败")); });
+fetch('panel_data.json?t='+Date.now()).then(r=>r.json()).then(render).catch(()=>{ $("#meta").textContent="数据加载失败，请确认 panel_data.json 可访问"; });
+</script>
+</body>
+</html>
