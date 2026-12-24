@@ -133,7 +133,7 @@ async function findReplacements(count, pool) {
 }
 
 function rebuild(pool) {
-  pool.sort((a, b) => b.speed - a.speed);
+  // 保持既有顺序（国内实测排序），新补位节点只追加在末尾，避免美国 runner 测速重排覆盖国内体感
   const csv = ["rank,name,ip,port,colo,city,avg_mbps"];
   pool.forEach((n, i) => csv.push(`${String(i + 1).padStart(2, "0")},"${nameOf(n, i + 1)}",${n.ip},${n.port},${n.colo},${COLO_ZH[n.colo] || ""},${n.speed}`));
   fs.writeFileSync(POOL_FILE, csv.join("\n") + "\n");
