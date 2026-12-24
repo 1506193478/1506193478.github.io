@@ -1,5 +1,5 @@
 // GitHub Actions 巡检 v2：稳健筛选 + 5 节点轮换
-// 每 2 小时：逐个存活测试 -> 死则随机扫 140 个 CF IP 用 100MB 文件持续实测(>=15Mbps)补位
+// 每 2 小时：逐个存活测试 -> 死则随机扫 140 个 CF IP 用 100MB 文件持续实测(>=25Mbps)补位
 // -> 按速度排序后以 5 个为一组、每 2 小时轮换前置顺序（避免单一 IP 被限速拖累整条线路）-> 重写 sub 与 csv
 import fs from "node:fs";
 import path from "node:path";
@@ -13,7 +13,7 @@ const CURL = "curl";
 const POOL_FILE = path.join(ROOT, "lu_final_pool.csv");
 const COLO_ZH = { HKG: "香港", LAX: "洛杉矶", SEA: "西雅图" };
 const PH = "00000000-0000-4000-8000-000000000000";
-const MIN_NEW_SPEED = 15;
+const MIN_NEW_SPEED = 25;
 const MAX_REPLACE = 5;
 const ROTATE_BLOCK = 5;
 
