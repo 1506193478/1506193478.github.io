@@ -35,7 +35,7 @@ function loadPool() {
 const nameOf = (n, rank) => `${String(rank).padStart(2, "0")}-${n.speed.toFixed(1)}M-${COLO_ZH[n.colo] || n.colo}-${n.ip}${n.port !== 443 ? "-" + n.port : ""}`;
 
 function writeXrayConfig(nodes, portBase, file) {
-  const HOST = "lu-edge-pages.pages.dev";
+  const HOST = "lu-edge-pages2.pages.dev";
   const UUID = process.env.LU_UUID || "";
   if (!UUID) throw new Error("LU_UUID secret not set");
   const inbounds = [], outbounds = [], rules = [];
@@ -76,7 +76,7 @@ function speedTest(socks) {
 }
 
 function getColo(ip, port) {
-  const HOST = "lu-edge-pages.pages.dev";
+  const HOST = "lu-edge-pages2.pages.dev";
   const out = curl(["-sS", "--max-time", "9", "--resolve", `${HOST}:${port}:${ip}`, `https://${HOST}:${port}/cdn-cgi/trace`]);
   const m = out.match(/colo=([A-Z]+)/);
   return m ? m[1] : "LAX";
