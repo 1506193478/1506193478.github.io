@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import net from "node:net";
+import dns from "node:dns/promises";
 import { execFileSync, spawn } from "node:child_process";
 
 const ROOT = process.env.LU_ROOT || process.cwd();
@@ -82,6 +83,22 @@ function getColo(ip, port) {
   return m ? m[1] : "LAX";
 }
 
+// 纯净度闸门（操作者规则）：8 个 DNSBL 全清白(100%) 才允许入池，命中任一个直接丢弃
+const DNSBL_ZONES = [
+  ["zen.spamhaus.org", 40], ["b.barracudacentral.org", 25], ["bl.spamcop.net", 20],
+  ["dnsbl.sorbs.net", 10], ["spam.dnsbl.sorbs.net", 10], ["psbl.surriel.com", 10],
+  ["all.s5h.net", 10], ["dnsbl-1.uceprotect.net", 10],
+];
+async function purityOf(ip) {
+  const rev = ip.split(".").reverse().join(".");
+  let score = 100;
+  const listed = [];
+  for (const [zone, pen] of DNSBL_ZONES) {
+    try { await dns.resolve4(`${rev}.${zone}`); listed.push(zone); score -= pen; } catch { /* NXDOMAIN = clean */ }
+  }
+  return { score: Math.max(0, score), listed };
+}
+
 function tcpLatency(ip, port = 443, timeout = 1500) {
   return new Promise((resolve) => {
     const t0 = Date.now();
@@ -121,7 +138,11 @@ async function findReplacements(count, pool) {
     for (let i = 0; i < nodes.length && picked.length < count; i++) {
       const sp = speedTest(11101 + i);
       log(`  ${nodes[i].ip} => ${sp} Mbps`);
-      if (sp >= MIN_NEW_SPEED) picked.push({ ip: nodes[i].ip, port: 443, speed: sp, colo: getColo(nodes[i].ip, 443) });
+      if (sp >= MIN_NEW_SPEED) {
+        const pu = await purityOf(nodes[i].ip);
+        if (pu.listed.length) { log(`  ${nodes[i].ip} 纯净度不达标(${pu.score}% 命中:${pu.listed.join(",")})，丢弃`); continue; }
+        picked.push({ ip: nodes[i].ip, port: 443, speed: sp, colo: getColo(nodes[i].ip, 443), purity: pu.score });
+      }
     }
   });
   return picked;
