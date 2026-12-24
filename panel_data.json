@@ -1,9 +1,9 @@
 {
- "updatedAt": "2026-12-24T20:06:38.142Z",
+ "updatedAt": "2026-12-24T20:15:59.405Z",
  "deploy": {
-  "site": "https://lu-edge-pages.pages.dev",
-  "sub": "https://lu-edge-pages.pages.dev/SlhgZBhknr",
-  "admin": "https://lu-edge-pages.pages.dev/admin",
+  "site": "https://lu-edge-pages2.pages.dev",
+  "sub": "https://lu-edge-pages2.pages.dev/SlhgZBhknr",
+  "admin": "https://lu-edge-pages2.pages.dev/admin",
   "worker": "lu-edge-pages（edgetunnel 2.1，CF Pages 免费层）"
  },
  "vantage": {
@@ -15,127 +15,7 @@
  "nodes": [
   {
    "rank": "01",
-   "name": "01-119.8M-香港-104.16.242.245",
-   "ip": "104.16.242.245",
-   "port": 443,
-   "colo": "HKG",
-   "city": "香港",
-   "speedMbps": 119.83,
-   "latMs": 164,
-   "lossPct": 0,
-   "avgMs": 173,
-   "p95Ms": 177,
-   "jitterMs": 3,
-   "minMs": 169,
-   "maxMs": 177,
-   "samples": "6/6",
-   "purityPct": 100,
-   "listed": "",
-   "carrier": {
-    "mobile": "实测：173ms / 丢包 0%",
-    "unicom": null,
-    "telecom": null
-   }
-  },
-  {
-   "rank": "02",
-   "name": "02-117.9M-洛杉矶-104.16.61.115",
-   "ip": "104.16.61.115",
-   "port": 443,
-   "colo": "LAX",
-   "city": "洛杉矶",
-   "speedMbps": 117.89,
-   "latMs": 173,
-   "lossPct": 0,
-   "avgMs": 189,
-   "p95Ms": 301,
-   "jitterMs": 50,
-   "minMs": 161,
-   "maxMs": 301,
-   "samples": "6/6",
-   "purityPct": 100,
-   "listed": "",
-   "carrier": {
-    "mobile": "实测：189ms / 丢包 0%",
-    "unicom": null,
-    "telecom": null
-   }
-  },
-  {
-   "rank": "03",
-   "name": "03-116.9M-洛杉矶-104.16.191.0",
-   "ip": "104.16.191.0",
-   "port": 443,
-   "colo": "LAX",
-   "city": "洛杉矶",
-   "speedMbps": 116.86,
-   "latMs": 167,
-   "lossPct": 0,
-   "avgMs": 171,
-   "p95Ms": 181,
-   "jitterMs": 7,
-   "minMs": 157,
-   "maxMs": 181,
-   "samples": "6/6",
-   "purityPct": 100,
-   "listed": "",
-   "carrier": {
-    "mobile": "实测：171ms / 丢包 0%",
-    "unicom": null,
-    "telecom": null
-   }
-  },
-  {
-   "rank": "04",
-   "name": "04-115.8M-洛杉矶-104.16.136.43",
-   "ip": "104.16.136.43",
-   "port": 443,
-   "colo": "LAX",
-   "city": "洛杉矶",
-   "speedMbps": 115.83,
-   "latMs": 185,
-   "lossPct": 0,
-   "avgMs": 176,
-   "p95Ms": 182,
-   "jitterMs": 4,
-   "minMs": 171,
-   "maxMs": 182,
-   "samples": "6/6",
-   "purityPct": 100,
-   "listed": "",
-   "carrier": {
-    "mobile": "实测：176ms / 丢包 0%",
-    "unicom": null,
-    "telecom": null
-   }
-  },
-  {
-   "rank": "05",
-   "name": "05-107.6M-香港-104.16.152.6",
-   "ip": "104.16.152.6",
-   "port": 443,
-   "colo": "HKG",
-   "city": "香港",
-   "speedMbps": 107.61,
-   "latMs": 169,
-   "lossPct": 0,
-   "avgMs": 179,
-   "p95Ms": 198,
-   "jitterMs": 10,
-   "minMs": 167,
-   "maxMs": 198,
-   "samples": "6/6",
-   "purityPct": 100,
-   "listed": "",
-   "carrier": {
-    "mobile": "实测：179ms / 丢包 0%",
-    "unicom": null,
-    "telecom": null
-   }
-  },
-  {
-   "rank": "06",
-   "name": "06-101.8M-西雅图-104.16.63.230",
+   "name": "01-101.8M-西雅图-104.16.63.230",
    "ip": "104.16.63.230",
    "port": 443,
    "colo": "SEA",
@@ -158,8 +38,8 @@
    }
   },
   {
-   "rank": "07",
-   "name": "07-51.0M-西雅图-172.64.190.100",
+   "rank": "02",
+   "name": "02-51.0M-西雅图-172.64.190.100",
    "ip": "172.64.190.100",
    "port": 443,
    "colo": "SEA",
@@ -182,8 +62,8 @@
    }
   },
   {
-   "rank": "08",
-   "name": "08-49.8M-洛杉矶-104.16.100.253",
+   "rank": "03",
+   "name": "03-49.8M-洛杉矶-104.16.100.253",
    "ip": "104.16.100.253",
    "port": 443,
    "colo": "LAX",
@@ -206,8 +86,8 @@
    }
   },
   {
-   "rank": "09",
-   "name": "09-43.4M-洛杉矶-172.64.85.20",
+   "rank": "04",
+   "name": "04-43.4M-洛杉矶-172.64.85.20",
    "ip": "172.64.85.20",
    "port": 443,
    "colo": "LAX",
@@ -230,8 +110,8 @@
    }
   },
   {
-   "rank": "10",
-   "name": "10-34.7M-香港-104.16.250.196",
+   "rank": "05",
+   "name": "05-34.7M-香港-104.16.250.196",
    "ip": "104.16.250.196",
    "port": 443,
    "colo": "HKG",
@@ -254,8 +134,8 @@
    }
   },
   {
-   "rank": "11",
-   "name": "11-28.3M-洛杉矶-141.101.115.244",
+   "rank": "06",
+   "name": "06-28.3M-洛杉矶-141.101.115.244",
    "ip": "141.101.115.244",
    "port": 443,
    "colo": "LAX",
@@ -278,8 +158,8 @@
    }
   },
   {
-   "rank": "12",
-   "name": "12-26.1M-洛杉矶-104.16.99.252",
+   "rank": "07",
+   "name": "07-26.1M-洛杉矶-104.16.99.252",
    "ip": "104.16.99.252",
    "port": 443,
    "colo": "LAX",
@@ -302,8 +182,8 @@
    }
   },
   {
-   "rank": "13",
-   "name": "13-20.4M-香港-172.64.144.114",
+   "rank": "08",
+   "name": "08-20.4M-香港-172.64.144.114",
    "ip": "172.64.144.114",
    "port": 443,
    "colo": "HKG",
@@ -326,8 +206,8 @@
    }
   },
   {
-   "rank": "14",
-   "name": "14-141.6M-洛杉矶-172.64.82.73",
+   "rank": "09",
+   "name": "09-141.6M-洛杉矶-172.64.82.73",
    "ip": "172.64.82.73",
    "port": 443,
    "colo": "LAX",
@@ -350,8 +230,8 @@
    }
   },
   {
-   "rank": "15",
-   "name": "15-135.3M-洛杉矶-104.16.85.11",
+   "rank": "10",
+   "name": "10-135.3M-洛杉矶-104.16.85.11",
    "ip": "104.16.85.11",
    "port": 443,
    "colo": "LAX",
@@ -374,8 +254,8 @@
    }
   },
   {
-   "rank": "16",
-   "name": "16-131.8M-洛杉矶-172.64.47.127",
+   "rank": "11",
+   "name": "11-131.8M-洛杉矶-172.64.47.127",
    "ip": "172.64.47.127",
    "port": 443,
    "colo": "LAX",
@@ -398,8 +278,8 @@
    }
   },
   {
-   "rank": "17",
-   "name": "17-129.3M-洛杉矶-104.16.234.143",
+   "rank": "12",
+   "name": "12-129.3M-洛杉矶-104.16.234.143",
    "ip": "104.16.234.143",
    "port": 443,
    "colo": "LAX",
@@ -422,8 +302,8 @@
    }
   },
   {
-   "rank": "18",
-   "name": "18-128.2M-洛杉矶-172.64.74.80",
+   "rank": "13",
+   "name": "13-128.2M-洛杉矶-172.64.74.80",
    "ip": "172.64.74.80",
    "port": 443,
    "colo": "LAX",
@@ -446,8 +326,8 @@
    }
   },
   {
-   "rank": "19",
-   "name": "19-127.3M-洛杉矶-104.16.128.15",
+   "rank": "14",
+   "name": "14-127.3M-洛杉矶-104.16.128.15",
    "ip": "104.16.128.15",
    "port": 443,
    "colo": "LAX",
@@ -465,6 +345,126 @@
    "listed": "",
    "carrier": {
     "mobile": "实测：172ms / 丢包 0%",
+    "unicom": null,
+    "telecom": null
+   }
+  },
+  {
+   "rank": "15",
+   "name": "15-119.8M-香港-104.16.242.245",
+   "ip": "104.16.242.245",
+   "port": 443,
+   "colo": "HKG",
+   "city": "香港",
+   "speedMbps": 119.83,
+   "latMs": 164,
+   "lossPct": 0,
+   "avgMs": 173,
+   "p95Ms": 177,
+   "jitterMs": 3,
+   "minMs": 169,
+   "maxMs": 177,
+   "samples": "6/6",
+   "purityPct": 100,
+   "listed": "",
+   "carrier": {
+    "mobile": "实测：173ms / 丢包 0%",
+    "unicom": null,
+    "telecom": null
+   }
+  },
+  {
+   "rank": "16",
+   "name": "16-117.9M-洛杉矶-104.16.61.115",
+   "ip": "104.16.61.115",
+   "port": 443,
+   "colo": "LAX",
+   "city": "洛杉矶",
+   "speedMbps": 117.89,
+   "latMs": 173,
+   "lossPct": 0,
+   "avgMs": 189,
+   "p95Ms": 301,
+   "jitterMs": 50,
+   "minMs": 161,
+   "maxMs": 301,
+   "samples": "6/6",
+   "purityPct": 100,
+   "listed": "",
+   "carrier": {
+    "mobile": "实测：189ms / 丢包 0%",
+    "unicom": null,
+    "telecom": null
+   }
+  },
+  {
+   "rank": "17",
+   "name": "17-116.9M-洛杉矶-104.16.191.0",
+   "ip": "104.16.191.0",
+   "port": 443,
+   "colo": "LAX",
+   "city": "洛杉矶",
+   "speedMbps": 116.86,
+   "latMs": 167,
+   "lossPct": 0,
+   "avgMs": 171,
+   "p95Ms": 181,
+   "jitterMs": 7,
+   "minMs": 157,
+   "maxMs": 181,
+   "samples": "6/6",
+   "purityPct": 100,
+   "listed": "",
+   "carrier": {
+    "mobile": "实测：171ms / 丢包 0%",
+    "unicom": null,
+    "telecom": null
+   }
+  },
+  {
+   "rank": "18",
+   "name": "18-115.8M-洛杉矶-104.16.136.43",
+   "ip": "104.16.136.43",
+   "port": 443,
+   "colo": "LAX",
+   "city": "洛杉矶",
+   "speedMbps": 115.83,
+   "latMs": 185,
+   "lossPct": 0,
+   "avgMs": 176,
+   "p95Ms": 182,
+   "jitterMs": 4,
+   "minMs": 171,
+   "maxMs": 182,
+   "samples": "6/6",
+   "purityPct": 100,
+   "listed": "",
+   "carrier": {
+    "mobile": "实测：176ms / 丢包 0%",
+    "unicom": null,
+    "telecom": null
+   }
+  },
+  {
+   "rank": "19",
+   "name": "19-107.6M-香港-104.16.152.6",
+   "ip": "104.16.152.6",
+   "port": 443,
+   "colo": "HKG",
+   "city": "香港",
+   "speedMbps": 107.61,
+   "latMs": 169,
+   "lossPct": 0,
+   "avgMs": 179,
+   "p95Ms": 198,
+   "jitterMs": 10,
+   "minMs": 167,
+   "maxMs": 198,
+   "samples": "6/6",
+   "purityPct": 100,
+   "listed": "",
+   "carrier": {
+    "mobile": "实测：179ms / 丢包 0%",
     "unicom": null,
     "telecom": null
    }
