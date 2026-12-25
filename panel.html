@@ -5,120 +5,223 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>lu-edge 节点面板</title>
 <style>
-:root{--bg:#0f1115;--card:#171a21;--line:#262b36;--txt:#e6e9ef;--sub:#8b93a1;--ok:#3ddc97;--warn:#f5b942;--bad:#ff5d5d;--acc:#4da3ff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
-.wrap{max-width:1080px;margin:0 auto;padding:22px 16px 60px}
-h1{font-size:19px;margin:0 0 4px}.meta{color:var(--sub);font-size:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-top:14px;overflow:hidden}
-.head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;cursor:pointer;user-select:none}
-.head:hover{background:#1c2029}.head .t{font-weight:600}.head .s{color:var(--sub);font-size:12px;margin-top:2px}
-.chev{color:var(--sub);transition:transform .15s}.open .chev{transform:rotate(90deg)}
-.subs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:0 16px 10px;border-top:1px solid var(--line);background:#14171d;font-size:12px;color:var(--sub)}
-.subs code{color:#9fd1ff;word-break:break-all}.btn{cursor:pointer;background:#222836;border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:6px 10px;font-size:12px}
-.btn:hover{background:#2a3242}
-.list{display:none;padding:4px 8px 8px}.open .list{display:block}
-.row{display:grid;grid-template-columns:26px minmax(190px,1.5fr) 62px 78px 62px 60px 58px 58px 72px;gap:8px;align-items:center;padding:9px 8px;border-bottom:1px solid var(--line);cursor:pointer;font-size:12.5px}
-.row:hover{background:#1b1f27}.row.hd{color:var(--sub);font-size:11.5px;cursor:default;border-bottom:1px solid var(--line)}
-.row.hd:hover{background:none}
+:root{--bg:#0d1016;--card:#161a22;--card2:#1b2029;--line:#262c38;--txt:#e7eaf0;--sub:#8b93a3;--ok:#3ddc97;--warn:#f5b942;--bad:#ff5d5d;--acc:#4da3ff;--pur:#a78bfa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:13.5px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1160px;margin:0 auto;padding:20px 16px 70px}
+h1{font-size:19px;margin:0}.meta{color:var(--sub);font-size:12px}
+.topbar{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{cursor:pointer;background:#222a38;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:7px 12px;font-size:12.5px;text-decoration:none}
+.btn:hover{background:#2a3547;border-color:#3a4a63}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.card .k{color:var(--sub);font-size:11.5px}.card .v{font-size:19px;font-weight:700;margin-top:2px}.card .v small{font-size:11px;color:var(--sub);font-weight:400}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px}
+.chart .t{font-size:12px;color:var(--sub);margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.chip{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);background:var(--card2);border-radius:20px;padding:3px 10px;font-size:12px;cursor:pointer;user-select:none}
+.chip.on{border-color:var(--acc);color:#bfe0ff;background:#182b41}
+.chip small{color:var(--sub)}
+.list{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.row{display:grid;grid-template-columns:36px minmax(200px,1.6fr) 64px 84px 64px 62px 60px 64px 56px 52px 96px;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);font-size:12.5px}
+.row.hd{color:var(--sub);font-size:11px;cursor:pointer;position:sticky;top:0;background:var(--card);z-index:1}
+.row.hd .arrow{color:var(--acc);font-size:10px}
+.row:not(.hd){cursor:pointer}.row:not(.hd):hover{background:#1a2029}
 .ipname{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ipname small{display:block;color:var(--sub);font-weight:400;font-family:Consolas,monospace}
 .pill{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;border:1px solid var(--line)}
-.g{color:var(--ok);border-color:#1d6b4d;background:#12251d}.y{color:var(--warn);border-color:#6b531d;background:#251f12}.r{color:var(--bad);border-color:#6b2424;background:#251212}.m{color:var(--sub)}
-.detail{display:none;margin:2px 8px 10px 34px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#141821}
+.g{color:var(--ok);border-color:#1d6b4d;background:#112a1e}.y{color:var(--warn);border-color:#6b531d;background:#251f12}.r{color:var(--bad);border-color:#6b2424;background:#251212}.m{color:var(--sub)}.p{color:var(--pur);border-color:#4c3a7d;background:#1d1730}
+.bar{height:7px;border-radius:4px;background:#242b38;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2f8fe0,#3ddc97)}
+.detail{display:none;margin:4px 10px 10px 46px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#131821}
 .detail.open{display:block}
-.kv{display:grid;grid-template-columns:120px 1fr 120px 1fr;gap:6px 12px;font-size:12.5px}
-.kv .k{color:var(--sub)}.car3{margin-top:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.cbox{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#12151c}
-.cbox b{font-size:12px}.cbox div{font-size:12px;color:var(--sub);margin-top:2px}
-.cbox.act div{color:var(--ok)}
-.foot{color:var(--sub);font-size:11.5px;margin-top:14px;line-height:1.7}
-@media(max-width:860px){.row{grid-template-columns:22px minmax(150px,1.4fr) 56px 70px 54px 54px 44px 50px}.row .hide-s{display:none}.kv{grid-template-columns:96px 1fr}}
+.kv{display:grid;grid-template-columns:110px 1fr 110px 1fr;gap:6px 14px;font-size:12.5px}
+.kv .k{color:var(--sub)}
+.car3{margin-top:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cbox{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#10151d}.cbox b{font-size:12px}.cbox div{font-size:12px;color:var(--sub);margin-top:2px}.cbox.act div{color:var(--ok)}
+.spark{vertical-align:middle}
+.legend{color:var(--sub);font-size:11px;margin-top:8px;line-height:1.7}
+@media(max-width:900px){.row{grid-template-columns:30px minmax(150px,1.4fr) 58px 76px 58px 56px 0 60px 0 46px 0}.row .hide-s{display:none}.kv{grid-template-columns:100px 1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>lu-edge 节点面板</h1>
-  <div class="meta" id="meta">加载中…</div>
-
-  <div class="card" id="card">
-    <div class="head" id="head">
-      <div>
-        <div class="t" id="deployTitle">lu-edge-pages 部署</div>
-        <div class="s" id="deploySub"></div>
-      </div>
-      <div class="chev">▶</div>
+  <div class="topbar">
+    <div>
+      <h1>lu-edge 节点面板</h1>
+      <div class="meta" id="meta">加载中…</div>
     </div>
-    <div class="subs" id="subs" style="display:none">
-      <span>订阅：</span><code id="subLink"></code>
+    <div class="btns">
       <button class="btn" id="copyBtn">复制订阅链接</button>
-      <button class="btn" id="reloadBtn">重新拉取数据</button>
-      <span id="carrierNote"></span>
+      <button class="btn" id="refreshBtn">重新拉取数据</button>
+      <a class="btn" id="adminLink" target="_blank" href="#">打开后台</a>
     </div>
-    <div class="list" id="list"></div>
   </div>
 
-  <div class="foot" id="foot"></div>
+  <div class="cards" id="cards"></div>
+
+  <div class="chart">
+    <div class="t"><span>速度分布（Mbps，阈值 25M）</span></div>
+    <div id="speedChart"></div>
+  </div>
+  <div class="chart">
+    <div class="t"><span>抖动分布（±ms，阈值 30）</span><span>稳定性采样：30s × N 轮</span></div>
+    <div id="jitChart"></div>
+  </div>
+  <div class="chart">
+    <div class="t"><span>出口地分布与筛选（点击 chip 过滤）</span></div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div class="list">
+    <div class="row hd" id="thead"></div>
+    <div id="tbody"></div>
+  </div>
+
+  <div class="legend" id="foot"></div>
 </div>
 <script>
 const $=s=>document.querySelector(s);
-let DATA=null;
-function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
-function cls(v,good,bad){ if(v==null) return "m"; return v>=good?"g":v>=bad?"y":"r" }
-function render(d){
-  DATA=d;
-  const t=new Date(d.updatedAt); $("#meta").textContent="数据更新时间：" + t.toLocaleString("zh-CN",{hour12:false}) + " ｜ 节点 " + d.nodes.length + " 个";
-  $("#deployTitle").textContent="▲ lu-edge-pages 部署（" + d.nodes.length + " 个优选 IP）";
-  $("#deploySub").textContent=d.deploy.worker+" ｜ 点击展开节点列表，再点任一 IP 看实测明细";
-  $("#subLink").textContent=d.deploy.sub;
-  $("#carrierNote").textContent=d.vantage.carrierNote;
-  $("#foot").innerHTML="测速口径：" + esc(d.vantage.speedTest) + "<br>稳定性口径：" + esc(d.vantage.stability) + "<br>纯净度口径：" + esc(d.vantage.purity) + "<br>后台地址：" + esc(d.deploy.admin) + " ｜ 订阅短链已内置 31→19 个轮换 IP，客户端点“更新订阅”即可生效";
-  const L=$("#list"); let h='<div class="row hd"><div></div><div>节点 / IP 地址（点击展开）</div><div>出口地</div><div>实测速度</div><div>延迟</div><div>丢包</div><div class="hide-s">抖动</div><div>纯净度</div><div class="hide-s">三网</div></div>';
-  d.nodes.forEach((n,i)=>{
-    const sp=n.speedMbps, lat=n.avgMs??n.latMs, loss=n.lossPct, jit=n.jitterMs, pu=n.purityPct;
-    const puCls=pu>=96?"g":pu>=85?"y":"r";
-    h+='<div class="row" data-i="'+i+'">'
-      +'<div class="m">'+(i+1)+'</div>'
-      +'<div class="ipname">'+esc(n.name.split('-').slice(2).join('-'))+'<small>'+esc(n.ip)+':'+n.port+'</small></div>'
-      +'<div>'+esc(n.city||n.colo)+'</div>'
-      +'<div><span class="pill g">'+sp.toFixed(1)+' M</span></div>'
-      +'<div>'+(lat!=null?lat+' ms':'—')+'</div>'
-      +'<div><span class="pill '+(loss==null?'m':loss===0?'g':loss<5?'y':'r')+'">'+(loss==null?'—':loss+'%')+'</span></div>'
-      +'<div class="hide-s">'+(jit!=null?'±'+jit+' ms':'—')+'</div>'
-      +'<div><span class="pill '+puCls+'">'+pu+'%</span></div>'
-      +'<div class="hide-s m">移动'+(n.carrier.mobile?' ✓':' —')+'</div>'
-      +'</div>'
-      +'<div class="detail" id="d'+i+'"></div>';
-  });
-  L.innerHTML=h;
-  L.querySelectorAll('.row[data-i]').forEach(el=>{
-    el.addEventListener('click',()=>{
-      const i=el.dataset.i, n=d.nodes[i], box=$("#d"+i);
-      if(box.classList.contains('open')){ box.classList.remove('open'); return; }
-      box.innerHTML='<div class="m">正在刷新实测数据…</div>';
-      box.classList.add('open');
-      fetch('https://1506193478.github.io/panel_data.json?t='+Date.now()).then(r=>r.json()).then(nd=>{
-        const m=nd.nodes.find(x=>x.ip===n.ip&&x.port===n.port)||n;
-        const pu=m.purityPct, puCls=pu>=96?"g":pu>=85?"y":"r";
-        box.innerHTML='<div class="kv">'
-          +'<div class="k">IP 地址</div><div><b>'+esc(m.ip)+'</b> : '+m.port+'</div><div class="k">出口地</div><div>'+esc(m.city)+'（colo '+esc(m.colo)+'）</div>'
-          +'<div class="k">实测速度</div><div>'+m.speedMbps.toFixed(1)+' Mbps</div><div class="k">延迟</div><div>'+(m.avgMs??m.latMs??"—")+' ms（P95 '+(m.p95Ms??"—")+' ms）</div>'
-          +'<div class="k">丢包率</div><div>'+(m.lossPct??"—")+'% （采样 '+(m.samples??"—")+'）</div><div class="k">抖动</div><div>±'+(m.jitterMs??"—")+' ms（区间 '+(m.minMs??"—")+'-'+(m.maxMs??"—")+' ms）</div>'
-          +'<div class="k">纯净度</div><div><span class="pill '+puCls+'">'+m.purityPct+'%</span> '+(m.listed?('命中：'+esc(m.listed)):'DNSBL 8 区全清白')+'</div>'
-          +'<div class="k">原始名称</div><div>'+esc(m.name)+'</div>'
-          +'</div>'
-          +'<div class="car3">'
-          +'<div class="cbox act"><b>中国移动</b><div>'+(m.carrier.mobile||"未测")+'</div></div>'
-          +'<div class="cbox"><b>中国联通</b><div>'+(m.carrier.unicom||"未测（需在联通网络运行 lu_stability.mjs）")+'</div></div>'
-          +'<div class="cbox"><b>中国电信</b><div>'+(m.carrier.telecom||"未测（需在电信网络运行 lu_stability.mjs）")+'</div></div>'
-          +'</div>'
-          +'<div class="m" style="margin-top:8px;font-size:11.5px">数据时间：'+new Date(nd.updatedAt).toLocaleString("zh-CN",{hour12:23})+' ｜ 机器侧无法从浏览器直连任意 IP 做 ICMP，数值由本机巡检脚本实测后写入</div>';
-      }).catch(()=>{ box.innerHTML='<div class="r">拉取失败，显示缓存值</div>'; });
-    });
-  });
+const DATA_URL='https://1506193478.github.io/panel_data.json';
+const HIST_URL='https://1506193478.github.io/panel_history.json';
+let DATA=null,HIST=[],filter="all",sortKey="speedMbps",sortDir=-1,openId=null;
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hc=h=>h==="优"?"g":h==="良"?"y":"r";
+function spark(ip,field,color){
+  const pts=HIST.filter(h=>h.ip===ip).slice(-12);
+  if(pts.length<2) return '<span class="m">—</span>';
+  const vs=pts.map(p=>p[field]);const min=Math.min(...vs),max=Math.max(...vs),span=(max-min)||1,W=92,H=20;
+  const path=pts.map((p,i)=>((i/(pts.length-1))*W).toFixed(1)+','+(H-2-(p[field]-min)/span*(H-4)).toFixed(1)).join(' ');
+  return '<svg class="spark" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'"><polyline points="'+path+'" fill="none" stroke="'+color+'" stroke-width="1.5"/></svg>';
 }
-$("#head").addEventListener('click',()=>{ $("#card").classList.toggle('open'); const on=$("#card").classList.contains('open'); $("#subs").style.display=on?"flex":"none"; });
-$("#copyBtn").addEventListener('click',e=>{ e.stopPropagation(); navigator.clipboard.writeText(DATA.deploy.sub).then(()=>{ e.target.textContent="已复制"; setTimeout(()=>e.target.textContent="复制订阅链接",1200); }); });
-$("#reloadBtn").addEventListener('click',e=>{ e.stopPropagation(); fetch('https://1506193478.github.io/panel_data.json?t='+Date.now()).then(r=>r.json()).then(render).catch(()=>alert("拉取失败")); });
-fetch('https://1506193478.github.io/panel_data.json?t='+Date.now()).then(r=>r.json()).then(render).catch(()=>{ $("#meta").textContent="数据加载失败，请确认 panel_data.json 可访问"; });
+function summary(d){
+  const n=d.nodes,avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+  const sp=n.map(x=>x.speedMbps),la=n.map(x=>x.avgMs??x.latMs??0),lo=n.map(x=>x.lossPct??0),ji=n.map(x=>x.jitterMs??0),pu=n.map(x=>x.purityPct);
+  const best=n.slice().sort((a,b)=>b.speedMbps-a.speedMbps)[0];
+  return `<div class="card"><div class="k">节点数</div><div class="v">${n.length}</div></div>
+  <div class="card"><div class="k">平均速度</div><div class="v">${avg(sp).toFixed(1)}<small> Mbps</small></div></div>
+  <div class="card"><div class="k">最快节点</div><div class="v" style="font-size:13px">${best.speedMbps.toFixed(1)}M<br><small>${esc(best.ip)}</small></div></div>
+  <div class="card"><div class="k">平均延迟</div><div class="v">${avg(la).toFixed(0)}<small> ms</small></div></div>
+  <div class="card"><div class="k">平均丢包</div><div class="v">${avg(lo).toFixed(1)}<small> %</small></div></div>
+  <div class="card"><div class="k">平均抖动</div><div class="v">±${avg(ji).toFixed(0)}<small> ms</small></div></div>
+  <div class="card"><div class="k">纯净度均值</div><div class="v">${avg(pu).toFixed(0)}<small> %</small></div></div>`;
+}
+function chartSpeed(d){
+  const arr=d.nodes.slice().sort((a,b)=>b.speedMbps-a.speedMbps);
+  const max=Math.max(150,...arr.map(n=>n.speedMbps)),H=arr.length*16+6,W=1000;
+  let s='<svg width="100%" viewBox="0 0 '+W+' '+H+'">';
+  arr.forEach((n,i)=>{
+    const y=i*16,w=Math.max(2,n.speedMbps/max*(W-190));
+    const c=n.health==="优"?"#3ddc97":n.health==="良"?"#f5b942":"#ff5d5d";
+    s+=`<text x="0" y="${y+11}" font-size="10" fill="#8b93a3" font-family="Consolas,monospace">${n.ip}</text>`;
+    s+=`<rect x="150" y="${y+3}" width="${w}" height="9" rx="4" fill="${c}"/>`;
+    s+=`<text x="${152+w}" y="${y+11}" font-size="10" fill="#e7eaf0">${n.speedMbps.toFixed(1)}</text>`;
+  });
+  s+='<line x1="'+(150+25/max*(W-190))+'" y1="0" x2="'+(150+25/max*(W-190))+'" y2="'+H+'" stroke="#4da3ff" stroke-dasharray="3 3" stroke-width="1"/></svg>';
+  return s;
+}
+function chartJit(d){
+  const arr=d.nodes.slice().sort((a,b)=>(a.jitterMs??99)-(b.jitterMs??99));
+  const max=Math.max(30,...arr.map(n=>n.jitterMs??0)),H=90,W=1000,bw=Math.max(8,(W-40)/Math.max(1,arr.length)-4);
+  let s='<svg width="100%" viewBox="0 0 '+W+' '+H+'">';
+  s+='<line x1="20" y1="'+(H-14-30/max*(H-30))+'" x2="'+(W-20)+'" y2="'+(H-14-30/max*(H-30))+'" stroke="#f5b942" stroke-dasharray="3 3" stroke-width="1"/>';
+  arr.forEach((n,i)=>{const j=n.jitterMs??0,x=20+i*(bw+4),h=Math.max(2,j/max*(H-30));const c=j<=15?"#3ddc97":j<=30?"#f5b942":"#ff5d5d";
+    s+=`<rect x="${x}" y="${H-14-h}" width="${bw}" height="${h}" rx="2" fill="${c}"/>`;});
+  s+='</svg>';
+  return s;
+}
+function chips(d){
+  const grp={};d.nodes.forEach(n=>{const c=n.city||n.colo;grp[c]=(grp[c]||{c:0,sp:0});grp[c].c++;grp[c].sp+=n.speedMbps;});
+  const filters=[["all","全部 "+d.nodes.length],["fast","≥50M "+d.nodes.filter(n=>n.speedMbps>=50).length],["mid","25-50M "+d.nodes.filter(n=>n.speedMbps>=25&&n.speedMbps<50).length],["h0","健康·优 "+d.nodes.filter(n=>n.health==="优").length],["h1","健康·良 "+d.nodes.filter(n=>n.health==="良").length],["h2","健康·差 "+d.nodes.filter(n=>n.health==="差").length]];
+  Object.keys(grp).forEach(c=>filters.push(["colo:"+c,`${c} ${grp[c].c}个 / 均速${(grp[c].sp/grp[c].c).toFixed(1)}M`]));
+  return filters.map(f=>`<div class="chip ${filter===f[0]?"on":""}" data-f="${f[0]}">${esc(f[1])}</div>`).join("");
+}
+function filtered(){
+  let arr=DATA.nodes.slice();
+  if(filter==="fast")arr=arr.filter(n=>n.speedMbps>=50);
+  else if(filter==="mid")arr=arr.filter(n=>n.speedMbps>=25&&n.speedMbps<50);
+  else if(filter==="h0")arr=arr.filter(n=>n.health==="优");
+  else if(filter==="h1")arr=arr.filter(n=>n.health==="良");
+  else if(filter==="h2")arr=arr.filter(n=>n.health==="差");
+  else if(filter.startsWith("colo:"))arr=arr.filter(n=>(n.city||n.colo)===filter.slice(5));
+  arr.sort((a,b)=>{let av=a[sortKey],bv=b[sortKey];av=av==null?(sortDir>0?Infinity:-Infinity):av;bv=bv==null?(sortDir>0?Infinity:-Infinity):bv;return (av>bv?1:av<bv?-1:0)*sortDir;});
+  return arr;
+}
+function head(){
+  const cols=[["rank","#"],["name","节点 / IP"],["city","出口地"],["speedMbps","速度"],["avgMs","延迟"],["lossPct","丢包"],["jitterMs","抖动"],["purityPct","纯净度"],["score","评分"],["health","健康"],["spark","趋势"]];
+  return cols.map(c=>`<div data-k="${c[0]}">${c[1]} ${sortKey===c[0]?'<span class="arrow">'+(sortDir>0?'↑':'↓')+'</span>':''}</div>`).join("");
+}
+function rows(){
+  const arr=filtered();
+  let h="";
+  arr.forEach((n,i)=>{
+    const lat=n.avgMs??n.latMs;
+    h+='<div class="row" data-i="'+DATA.nodes.indexOf(n)+'">'
+      +'<div class="m">'+(i+1)+'</div>'
+      +'<div class="ipname">'+esc(n.name.split('-').slice(1).join('-'))+'<small>'+esc(n.ip)+':'+n.port+'</small></div>'
+      +'<div>'+esc(n.city||n.colo)+'</div>'
+      +'<div><span class="pill '+(n.speedMbps>=100?"g":n.speedMbps>=50?"y":"m")+'">'+n.speedMbps.toFixed(1)+'M</span></div>'
+      +'<div>'+(lat!=null?lat+' ms':'—')+'</div>'
+      +'<div><span class="pill '+(n.lossPct==null?'m':n.lossPct===0?'g':n.lossPct<5?'y':'r')+'">'+(n.lossPct==null?'—':n.lossPct+'%')+'</span></div>'
+      +'<div>'+(n.jitterMs!=null?'±'+n.jitterMs+' ms':'—')+'</div>'
+      +'<div><span class="pill '+(n.purityPct>=96?"g":n.purityPct>=85?"y":"r")+'">'+n.purityPct+'%</span></div>'
+      +'<div><div class="bar"><i style="width:'+n.score+'%"></i></div></div>'
+      +'<div><span class="pill '+hc(n.health)+'">'+n.health+'</span></div>'
+      +'<div>'+spark(n.ip,'s',"#3ddc97")+'</div>'
+      +'</div>'
+      +'<div class="detail" id="d'+DATA.nodes.indexOf(n)+'"></div>';
+  });
+  return h;
+}
+function detail(i){
+  const n=DATA.nodes[i];
+  const st=HIST.filter(x=>x.ip===n.ip);
+  const line=(f,c,lbl)=>st.length>1?`<div style="margin-top:8px"><span class="m" style="font-size:11px">${lbl}</span><br>${spark(n.ip,f,c)}</div>`:'';
+  return `<div class="kv">
+    <div class="k">IP 地址</div><div><b>${esc(n.ip)}</b> : ${n.port}</div><div class="k">出口地</div><div>${esc(n.city)}（colo ${esc(n.colo)}）</div>
+    <div class="k">实测速度</div><div>${n.speedMbps.toFixed(1)} Mbps</div><div class="k">延迟</div><div>${(n.avgMs??n.latMs??"—")} ms（P95 ${(n.p95Ms??"—")} ms）</div>
+    <div class="k">丢包率</div><div>${(n.lossPct??"—")}%（采样 ${(n.samples??"—")}）</div><div class="k">抖动</div><div>±${(n.jitterMs??"—")} ms（区间 ${(n.minMs??"—")}-${(n.maxMs??"—")} ms）</div>
+    <div class="k">纯净度</div><div><span class="pill ${n.purityPct>=96?"g":n.purityPct>=85?"y":"r"}">${n.purityPct}%</span> ${n.listed?('命中：'+esc(n.listed)):'DNSBL 8 区全清白'}</div>
+    <div class="k">综合评分</div><div>${n.score} / 100（速度60% + 丢包20% + 抖动10% + 纯净度10%）</div>
+    <div class="k">节点名</div><div>${esc(n.name)}</div><div class="k">数据时间</div><div>${new Date(DATA.updatedAt).toLocaleString("zh-CN",{hour12:false})}</div>
+  </div>
+  <div class="car3">
+    <div class="cbox act"><b>中国移动</b><div>${n.carrier.mobile||"未测"}</div></div>
+    <div class="cbox"><b>中国联通</b><div>${n.carrier.unicom||"未测（需在联通网络运行 lu_stability.mjs）"}</div></div>
+    <div class="cbox"><b>中国电信</b><div>${n.carrier.telecom||"未测（需在电信网络运行 lu_stability.mjs）"}</div></div>
+  </div>
+  ${line('s','#3ddc97','速度趋势（最近 12 次采样）')}
+  ${line('j','#f5b942','抖动趋势（最近 12 次采样）')}
+  <div class="m" style="margin-top:8px;font-size:11px">数值由本机巡检脚本实测后写入 JSON；浏览器无法直连任意 IP 做 ICMP，因此点击展示的是最新一轮实测结果。</div>`;
+}
+function renderAll(){
+  const d=DATA;
+  $("#meta").textContent="数据更新："+new Date(d.updatedAt).toLocaleString("zh-CN",{hour12:false})+" ｜ "+d.nodes.length+" 节点 ｜ 订阅："+d.deploy.sub;
+  $("#adminLink").href=d.deploy.admin;
+  $("#cards").innerHTML=summary(d);
+  $("#speedChart").innerHTML=chartSpeed(d);
+  $("#jitChart").innerHTML=chartJit(d);
+  $("#chips").innerHTML=chips(d);
+  $("#thead").innerHTML=head();
+  $("#tbody").innerHTML=rows();
+  $("#foot").innerHTML="测速口径："+esc(d.vantage.speedTest)+"<br>稳定性口径："+esc(d.vantage.stability)+"<br>纯净度口径："+esc(d.vantage.purity)+"<br>三网说明："+esc(d.vantage.carrierNote)+"<br>后台："+esc(d.deploy.admin)+" ｜ 订阅短链内置 5 节点一组、每 2 小时轮换前置";
+  $("#chips").querySelectorAll(".chip").forEach(c=>c.addEventListener('click',()=>{filter=c.dataset.f;renderAll();}));
+  $("#thead").querySelectorAll('div[data-k]').forEach(c=>c.addEventListener('click',()=>{const k=c.dataset.k;if(k==='spark')return;if(sortKey===k){sortDir*=-1}else{sortKey=k;sortDir=-1}renderAll();}));
+  $("#tbody").querySelectorAll('.row[data-i]').forEach(el=>el.addEventListener('click',()=>{
+    const id='d'+el.dataset.i,box=document.getElementById(id);
+    if(openId&&openId!==id){document.getElementById(openId)?.classList.remove('open');}
+    if(box.classList.contains('open')){box.classList.remove('open');openId=null;return;}
+    box.innerHTML=detail(Number(el.dataset.i));box.classList.add('open');openId=id;
+  }));
+}
+async function load(){
+  try{
+    const [d,h]=await Promise.all([fetch(DATA_URL+'?t='+Date.now()).then(r=>r.json()),fetch(HIST_URL+'?t='+Date.now()).then(r=>r.json()).catch(()=>[])]);
+    DATA=d;HIST=Array.isArray(h)?h:[];
+    renderAll();
+  }catch(e){$("#meta").textContent="数据加载失败："+e.message;}
+}
+$("#copyBtn").addEventListener('click',e=>{navigator.clipboard.writeText(DATA.deploy.sub).then(()=>{e.target.textContent="已复制";setTimeout(()=>e.target.textContent="复制订阅链接",1200);});});
+$("#refreshBtn").addEventListener('click',load);
+load();
 </script>
 </body>
 </html>
