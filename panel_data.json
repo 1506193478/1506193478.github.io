@@ -1,14 +1,14 @@
 {
- "updatedAt": "2026-12-25T03:54:22.488Z",
+ "updatedAt": "2026-12-25T04:52:03.413Z",
  "deploy": {
   "site": "https://lu-edge-pages2.pages.dev",
   "sub": "https://lu-edge-pages2.pages.dev/SlhgZBhknr",
   "admin": "https://lu-edge-pages2.pages.dev/admin",
-  "worker": "lu-edge-pages（edgetunnel 2.1，CF Pages 免费层）"
+  "worker": "lu-edge-pages2（edgetunnel 2.1，CF Pages 免费层）"
  },
  "vantage": {
   "speedTest": "本机（中国移动宽带）→ Xray → 100MB 文件连续 10 秒",
-  "stability": "本机 30 秒一轮快测（晚高峰 10 分钟报告由 lu-edge-evening-audit 每日 20:30 生成）",
+  "stability": "本机 30 秒一轮、约 10 分钟采样（晚高峰 20:30 另有自动审计）",
   "purity": "DNSBL 8 区（spamhaus/barracuda/spamcop/sorbs×2/psbl/s5h/uceprotect1），未命中=100%",
   "carrierNote": "移动=本机实测；联通/电信 未测（需在该运营商网络运行 lu-edge\\lu_stability.mjs）"
  },
@@ -35,7 +35,9 @@
     "mobile": "实测：220ms / 丢包 0%",
     "unicom": null,
     "telecom": null
-   }
+   },
+   "score": 66,
+   "health": "良"
   },
   {
    "rank": "02",
@@ -59,7 +61,9 @@
     "mobile": "实测：217ms / 丢包 0%",
     "unicom": null,
     "telecom": null
-   }
+   },
+   "score": 65,
+   "health": "良"
   },
   {
    "rank": "03",
@@ -69,7 +73,7 @@
    "colo": "LAX",
    "city": "洛杉矶",
    "speedMbps": 67.24,
-   "latMs": null,
+   "latMs": 426,
    "lossPct": 0,
    "avgMs": 211,
    "p95Ms": 235,
@@ -83,7 +87,9 @@
     "mobile": "实测：211ms / 丢包 0%",
     "unicom": null,
     "telecom": null
-   }
+   },
+   "score": 65,
+   "health": "优"
   },
   {
    "rank": "04",
@@ -93,7 +99,7 @@
    "colo": "LAX",
    "city": "洛杉矶",
    "speedMbps": 62.4,
-   "latMs": null,
+   "latMs": 549,
    "lossPct": 0,
    "avgMs": 208,
    "p95Ms": 227,
@@ -107,7 +113,9 @@
     "mobile": "实测：208ms / 丢包 0%",
     "unicom": null,
     "telecom": null
-   }
+   },
+   "score": 63,
+   "health": "优"
   },
   {
    "rank": "05",
@@ -131,7 +139,9 @@
     "mobile": "实测：211ms / 丢包 0%",
     "unicom": null,
     "telecom": null
-   }
+   },
+   "score": 60,
+   "health": "优"
   },
   {
    "rank": "06",
@@ -155,7 +165,9 @@
     "mobile": "实测：209ms / 丢包 0%",
     "unicom": null,
     "telecom": null
-   }
+   },
+   "score": 55,
+   "health": "良"
   },
   {
    "rank": "07",
@@ -179,7 +191,9 @@
     "mobile": "实测：215ms / 丢包 0%",
     "unicom": null,
     "telecom": null
-   }
+   },
+   "score": 52,
+   "health": "良"
   },
   {
    "rank": "08",
@@ -203,7 +217,9 @@
     "mobile": "实测：220ms / 丢包 0%",
     "unicom": null,
     "telecom": null
-   }
+   },
+   "score": 49,
+   "health": "良"
   },
   {
    "rank": "09",
@@ -227,7 +243,9 @@
     "mobile": "实测：214ms / 丢包 0%",
     "unicom": null,
     "telecom": null
-   }
+   },
+   "score": 48,
+   "health": "良"
   },
   {
    "rank": "10",
@@ -251,7 +269,9 @@
     "mobile": "实测：218ms / 丢包 0%",
     "unicom": null,
     "telecom": null
-   }
+   },
+   "score": 47,
+   "health": "良"
   },
   {
    "rank": "11",
@@ -261,7 +281,7 @@
    "colo": "LAX",
    "city": "洛杉矶",
    "speedMbps": 25.87,
-   "latMs": null,
+   "latMs": 685,
    "lossPct": 0,
    "avgMs": 220,
    "p95Ms": 252,
@@ -275,7 +295,9 @@
     "mobile": "实测：220ms / 丢包 0%",
     "unicom": null,
     "telecom": null
-   }
+   },
+   "score": 48,
+   "health": "良"
   },
   {
    "rank": "12",
@@ -299,7 +321,9 @@
     "mobile": "实测：223ms / 丢包 0%",
     "unicom": null,
     "telecom": null
-   }
+   },
+   "score": 93,
+   "health": "良"
   },
   {
    "rank": "13",
@@ -323,7 +347,9 @@
     "mobile": "实测：211ms / 丢包 0%",
     "unicom": null,
     "telecom": null
-   }
+   },
+   "score": 91,
+   "health": "优"
   },
   {
    "rank": "14",
@@ -347,7 +373,9 @@
     "mobile": "实测：214ms / 丢包 0%",
     "unicom": null,
     "telecom": null
-   }
+   },
+   "score": 89,
+   "health": "良"
   },
   {
    "rank": "15",
@@ -371,7 +399,9 @@
     "mobile": "实测：217ms / 丢包 0%",
     "unicom": null,
     "telecom": null
-   }
+   },
+   "score": 89,
+   "health": "良"
   },
   {
    "rank": "16",
@@ -395,7 +425,9 @@
     "mobile": "实测：214ms / 丢包 0%",
     "unicom": null,
     "telecom": null
-   }
+   },
+   "score": 88,
+   "health": "良"
   },
   {
    "rank": "17",
@@ -419,7 +451,9 @@
     "mobile": "实测：219ms / 丢包 0%",
     "unicom": null,
     "telecom": null
-   }
+   },
+   "score": 86,
+   "health": "良"
   },
   {
    "rank": "18",
@@ -443,7 +477,9 @@
     "mobile": "实测：221ms / 丢包 0%",
     "unicom": null,
     "telecom": null
-   }
+   },
+   "score": 85,
+   "health": "优"
   },
   {
    "rank": "19",
@@ -467,7 +503,9 @@
     "mobile": "实测：209ms / 丢包 0%",
     "unicom": null,
     "telecom": null
-   }
+   },
+   "score": 85,
+   "health": "优"
   },
   {
    "rank": "20",
@@ -491,7 +529,9 @@
     "mobile": "实测：218ms / 丢包 0%",
     "unicom": null,
     "telecom": null
-   }
+   },
+   "score": 84,
+   "health": "优"
   },
   {
    "rank": "21",
@@ -515,7 +555,9 @@
     "mobile": "实测：212ms / 丢包 0%",
     "unicom": null,
     "telecom": null
-   }
+   },
+   "score": 84,
+   "health": "优"
   },
   {
    "rank": "22",
@@ -539,7 +581,9 @@
     "mobile": "实测：223ms / 丢包 0%",
     "unicom": null,
     "telecom": null
-   }
+   },
+   "score": 78,
+   "health": "良"
   },
   {
    "rank": "23",
@@ -563,7 +607,9 @@
     "mobile": "实测：217ms / 丢包 0%",
     "unicom": null,
     "telecom": null
-   }
+   },
+   "score": 78,
+   "health": "优"
   },
   {
    "rank": "24",
@@ -573,7 +619,7 @@
    "colo": "LAX",
    "city": "洛杉矶",
    "speedMbps": 82.79,
-   "latMs": null,
+   "latMs": 485,
    "lossPct": 0,
    "avgMs": 218,
    "p95Ms": 262,
@@ -587,7 +633,9 @@
     "mobile": "实测：218ms / 丢包 0%",
     "unicom": null,
     "telecom": null
-   }
+   },
+   "score": 70,
+   "health": "良"
   },
   {
    "rank": "25",
@@ -597,7 +645,7 @@
    "colo": "LAX",
    "city": "洛杉矶",
    "speedMbps": 80.68,
-   "latMs": null,
+   "latMs": 756,
    "lossPct": 0,
    "avgMs": 211,
    "p95Ms": 253,
@@ -611,7 +659,9 @@
     "mobile": "实测：211ms / 丢包 0%",
     "unicom": null,
     "telecom": null
-   }
+   },
+   "score": 69,
+   "health": "优"
   },
   {
    "rank": "26",
@@ -621,7 +671,7 @@
    "colo": "SJC",
    "city": "圣何塞",
    "speedMbps": 79.86,
-   "latMs": null,
+   "latMs": 713,
    "lossPct": 0,
    "avgMs": 213,
    "p95Ms": 283,
@@ -635,7 +685,9 @@
     "mobile": "实测：213ms / 丢包 0%",
     "unicom": null,
     "telecom": null
-   }
+   },
+   "score": 68,
+   "health": "良"
   },
   {
    "rank": "27",
@@ -645,7 +697,7 @@
    "colo": "LAX",
    "city": "洛杉矶",
    "speedMbps": 79.6,
-   "latMs": null,
+   "latMs": 1432,
    "lossPct": 0,
    "avgMs": 217,
    "p95Ms": 262,
@@ -659,7 +711,9 @@
     "mobile": "实测：217ms / 丢包 0%",
     "unicom": null,
     "telecom": null
-   }
+   },
+   "score": 68,
+   "health": "良"
   },
   {
    "rank": "28",
@@ -669,7 +723,7 @@
    "colo": "LAX",
    "city": "洛杉矶",
    "speedMbps": 76.52,
-   "latMs": null,
+   "latMs": 493,
    "lossPct": 0,
    "avgMs": 212,
    "p95Ms": 243,
@@ -683,7 +737,9 @@
     "mobile": "实测：212ms / 丢包 0%",
     "unicom": null,
     "telecom": null
-   }
+   },
+   "score": 67,
+   "health": "良"
   },
   {
    "rank": "29",
@@ -707,7 +763,9 @@
     "mobile": "实测：207ms / 丢包 0%",
     "unicom": null,
     "telecom": null
-   }
+   },
+   "score": 67,
+   "health": "优"
   },
   {
    "rank": "30",
@@ -717,7 +775,7 @@
    "colo": "LAX",
    "city": "洛杉矶",
    "speedMbps": 74.24,
-   "latMs": null,
+   "latMs": 1007,
    "lossPct": 0,
    "avgMs": 215,
    "p95Ms": 274,
@@ -731,7 +789,9 @@
     "mobile": "实测：215ms / 丢包 0%",
     "unicom": null,
     "telecom": null
-   }
+   },
+   "score": 65,
+   "health": "良"
   },
   {
    "rank": "31",
@@ -741,7 +801,7 @@
    "colo": "LAX",
    "city": "洛杉矶",
    "speedMbps": 73.64,
-   "latMs": null,
+   "latMs": 192,
    "lossPct": 0,
    "avgMs": 219,
    "p95Ms": 262,
@@ -755,7 +815,9 @@
     "mobile": "实测：219ms / 丢包 0%",
     "unicom": null,
     "telecom": null
-   }
+   },
+   "score": 66,
+   "health": "优"
   },
   {
    "rank": "32",
@@ -765,7 +827,7 @@
    "colo": "LAX",
    "city": "洛杉矶",
    "speedMbps": 72.95,
-   "latMs": null,
+   "latMs": 553,
    "lossPct": 0,
    "avgMs": 216,
    "p95Ms": 249,
@@ -779,7 +841,9 @@
     "mobile": "实测：216ms / 丢包 0%",
     "unicom": null,
     "telecom": null
-   }
+   },
+   "score": 65,
+   "health": "良"
   }
  ]
 }
