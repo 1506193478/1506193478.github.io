@@ -58,6 +58,17 @@ h1{font-size:19px;margin:0}.meta{color:var(--sub);font-size:12px}
 
   <div class="cards" id="cards"></div>
 
+  <div class="chart" id="subBox">
+    <div class="t"><span>订阅与客户端</span><span>链接随节点池自动更新，客户端只需导入一次</span></div>
+    <div class="kv" style="grid-template-columns:150px 1fr 90px" id="subRows">
+      <div class="k">小火箭 / Shadowrocket</div><div><code id="lkSub" style="word-break:break-all"></code></div><div><button class="btn" data-copy="lkSub" style="padding:3px 8px;font-size:11px">复制</button></div>
+      <div class="k">Clash / Clash Verge</div><div><code id="lkClash" style="word-break:break-all"></code></div><div><button class="btn" data-copy="lkClash" style="padding:3px 8px;font-size:11px">复制</button></div>
+      <div class="k">面板</div><div><code id="lkPanel" style="word-break:break-all"></code></div><div><button class="btn" data-copy="lkPanel" style="padding:3px 8px;font-size:11px">复制</button></div>
+      <div class="k">后台</div><div><code id="lkAdmin" style="word-break:break-all"></code></div><div><button class="btn" data-copy="lkAdmin" style="padding:3px 8px;font-size:11px">复制</button></div>
+    </div>
+    <div class="legend">客户端兼容：<b style="color:var(--ok)">Shadowrocket（小火箭）✓</b> ｜ <b style="color:var(--ok)">Clash Meta / Verge ✓</b> ｜ <b style="color:var(--bad)">Quantumult X ✗ 不支持 VLESS 协议</b>（QX 仅支持 SS / vmess / trojan，本服务为 VLESS+WS+TLS，请改用 Shadowrocket 或 Clash 系客户端）</div>
+  </div>
+
   <div class="chart">
     <div class="t"><span>速度分布（Mbps，阈值 25M）</span></div>
     <div id="speedChart"></div>
@@ -196,6 +207,11 @@ function renderAll(){
   const d=DATA;
   $("#meta").textContent="数据更新："+new Date(d.updatedAt).toLocaleString("zh-CN",{hour12:false})+" ｜ "+d.nodes.length+" 节点 ｜ 订阅："+d.deploy.sub;
   $("#adminLink").href=d.deploy.admin;
+  const subUrl=d.deploy.sub, clashUrl=subUrl+"?target=clash";
+  $("#lkSub").textContent=subUrl; $("#lkClash").textContent=clashUrl;
+  $("#lkPanel").textContent=location.origin+location.pathname;
+  $("#lkAdmin").textContent=d.deploy.admin;
+  document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener('click',e=>{const t=$("#"+b.dataset.copy).textContent;navigator.clipboard.writeText(t).then(()=>{b.textContent="已复制";setTimeout(()=>b.textContent="复制",1200);});}));
   $("#cards").innerHTML=summary(d);
   $("#speedChart").innerHTML=chartSpeed(d);
   $("#jitChart").innerHTML=chartJit(d);
